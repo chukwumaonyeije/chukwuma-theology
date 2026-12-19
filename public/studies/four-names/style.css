@@ -1,0 +1,85 @@
+*{box-sizing:border-box}
+:root{--ink:#112940;--gold:#f5cf88;--bronze:#855718}
+body{margin:0;color:var(--ink);background:#faf8f3;font:16px/1.6 Arial,sans-serif}
+.wrap{width:min(86%,1180px);margin:auto}
+.cover{background:#081725 url(bethlehem.webp) center/100% 100% no-repeat;color:#fffaf1}
+header{border-bottom:1px solid #ffffff29}
+header .wrap,.brand,.meta,.meta span,.actions,nav .wrap,#tabs,#progress,button,.row{display:flex;align-items:center;gap:10px}
+header .wrap{height:80px}
+.brand{font:24px Georgia,serif;text-decoration:none;margin-right:auto}
+.brand svg{color:var(--gold);width:43px;height:44px;stroke-width:2}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a{color:inherit}
+button{justify-content:center;font:600 15px Arial;color:inherit;cursor:pointer;background:transparent;border:1px solid #12294133;border-radius:9px;padding:0 20px;min-height:48px;transition:background .2s,transform .2s}
+button:hover{background:#98703512}
+.cover button{border-color:#ffffff50;background:#08172545}
+.cover button:hover{background:#ffffff1f}
+header button{min-height:40px;padding:0 15px;font-size:14px}
+#share{width:41px;padding:0}
+.intro{padding:clamp(46px,4vw,75px) 0 clamp(58px,5vw,90px)}
+.label{font:bold 12px Arial;letter-spacing:2.5px;text-transform:uppercase;color:var(--bronze)}
+.intro .label{display:flex;align-items:center;gap:14px;color:var(--gold)}
+.intro .label:before{content:"";height:1px;width:42px;background:currentColor}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;margin:0;line-height:1.1}
+h1{font-size:clamp(62px,6.1vw,93px);letter-spacing:-.045em;margin:19px 0 26px;line-height:1.02}
+em,.cover svg,.intro b{color:var(--gold)}
+.meta{gap:20px;font-size:16px}
+.meta span+span{border-left:1px solid #fff5;padding-left:20px}
+.intro p{color:#d9e1ea;margin:9px 0 29px;font-size:15px}
+.intro b{padding:0 4px}
+.actions{gap:15px;flex-wrap:wrap}
+.primary,.cover .primary{background:var(--gold);border:0;color:#10243b;padding:0 24px}
+.primary:hover,.cover .primary:hover{background:#ffde9e}
+.primary svg{color:inherit}
+nav{background:white;border-bottom:1px solid #dedcd6}
+nav .wrap,.row{justify-content:space-between}
+#tabs{gap:clamp(16px,3vw,48px)}
+nav button{padding:0 2px;min-height:68px;border:0;border-bottom:3px solid transparent;border-radius:0;color:#536173}
+nav button[aria-current]{color:var(--bronze);border-color:#bd8a3c}
+#progress{font-size:13px;color:#536173}
+progress{appearance:none;height:6px;width:104px;border:none;border-radius:20px;overflow:hidden;background:#e6e7e8}
+progress::-webkit-progress-bar{background:#e6e7e8}
+progress::-webkit-progress-value{background:#c49348}
+#panel{padding:46px 0 70px;outline:none;min-height:480px}
+h2{font-size:clamp(34px,3.2vw,52px);letter-spacing:-.035em;margin:8px 0 16px}
+h3{font-size:25px;margin:22px 0 12px}
+.center{text-align:center}
+.center p{margin:0 auto 28px;max-width:680px;color:#516070}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border:1px solid #e1dbd0;padding:26px 10px;flex-direction:column;font:24px Georgia;box-shadow:0 4px 14px #18253505}
+.card:hover{transform:translateY(-3px);background:#fffcf5;border-color:#ccab75}
+.card svg{width:44px;height:44px;color:#a37636;stroke-width:1.25}
+small,.hint{font:14px/1.5 Arial;color:#536173}
+article{max-width:740px;margin:auto;font:20px/1.65 Georgia}
+blockquote{background:#f2ebdd;border-left:3px solid #bb8a40;padding:18px 24px;margin:20px 0;font:22px/1.5 Georgia}
+cite{display:block;font:600 14px Arial;margin-top:10px;color:var(--bronze)}
+textarea,input{width:100%;padding:12px;border-radius:8px;border:1px solid #d7d1c4;font:16px/1.5 Arial;color:inherit;margin:8px 0}
+textarea{min-height:110px;resize:vertical}
+.row{flex-wrap:wrap;margin-top:22px}
+footer{text-align:center;border-top:1px solid #ddd6ca;padding:30px;font-size:14px}
+dialog{width:min(560px,94%);padding:28px;border:0;color:inherit;border-radius:16px}
+dialog::backdrop{background:#051423af}
+form button{float:right;min-height:36px;padding:8px}
+.choice{width:100%;background:white;justify-content:start;margin:10px 0;text-align:left;line-height:1.4}
+.correct{background:#e2efdf}.incorrect{background:#fce4dd}
+@media(max-width:1000px){
+.wrap{width:91%}.grid{grid-template-columns:1fr 1fr}progress{width:50px}
+.cover{background-size:cover;background-position:65% center}
+#tabs{gap:14px}nav button{gap:5px;font-size:14px}
+}
+@media(max-width:760px){
+header .wrap{height:64px;gap:6px}.brand{font-size:18px;gap:5px}.brand svg{width:31px}
+header button,#share{width:35px;padding:0;min-height:35px}#notes{font-size:0;gap:0}
+.cover{background-image:linear-gradient(90deg,#06172ae8,#06172a89 64%,transparent 98%),linear-gradient(0deg,#081725 1%,transparent 43%),url(bethlehem.webp);background-size:cover,cover,auto 100%;background-position:center,center,79% center}
+.intro{padding:45px 0 42px}.intro .label{font-size:10px;letter-spacing:1.7px}.intro .label:before{width:24px}
+h1{font-size:clamp(37px,9.8vw,60px);margin:24px 0 32px;text-shadow:0 2px 10px #071a32}
+.meta{font-size:13px;gap:10px}.meta span{gap:5px}.meta span+span{padding-left:10px}
+.intro p{max-width:245px;font-size:14px;text-shadow:0 1px 4px #000}.intro b{display:block;font-size:0}
+.actions{gap:8px}.actions button,.cover .primary{padding:0 11px;font-size:13px;gap:6px}
+nav .wrap{flex-direction:column;gap:8px;padding-bottom:8px}
+#tabs{width:100%;justify-content:space-between;gap:0}nav button{flex-direction:column;font-size:12px;min-height:62px}
+#progress{font-size:12px}progress{width:96px}
+#panel{padding:28px 0}.card{font-size:20px;padding:18px 8px}.grid{gap:10px}
+article{font-size:18px}.row button{padding:0 12px;font-size:14px}dialog{padding:20px}
+}
+.status{font:13px Arial;color:#566372}article+article{margin-top:36px}article label{display:block}.choice:disabled{cursor:default;color:inherit}
