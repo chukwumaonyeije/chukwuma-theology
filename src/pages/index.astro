@@ -211,6 +211,16 @@ const featuredPresentations = presentationsData.map((p) => ({
           </div>
 
           <div class="card-container">
+            <article class="card">
+              <img class="card-img" src={`${base}/studies/holy-spirit/harvest.webp`} alt="" />
+              <div class="card-body">
+                <div class="card-tag">Interactive Bible Study</div>
+                <h3>The Outpouring of the Holy Spirit</h3>
+                <p>Explore Joel 2:28–29 through four guided readings, personal reflections, and a short quiz.</p>
+                <div class="card-meta">December 19, 2026</div>
+                <a href={`${base}/studies/holy-spirit/`} class="read-more">Open Interactive Study →</a>
+              </div>
+            </article>
             {posts.map((post) => (
               <article class="card">
                 {post.data.image && (
