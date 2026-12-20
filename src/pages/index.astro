@@ -8,10 +8,11 @@ const posts = (await getCollection('posts', ({ data }) => isDev || !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const sermon = `${base}/studies/ready-or-not/`;
 const featuredPresentations = presentationsData.map((p) => ({
   title: p.title,
   description: p.description,
-  href: p.slug === 'crossroads-destiny' ? `${base}/crossroads-destiny/` : `${base}/presentations/${p.slug}/`,
+  href: p.standalone ? base + p.url : p.slug === 'crossroads-destiny' ? `${base}/crossroads-destiny/` : `${base}/presentations/${p.slug}/`,
   tag: p.tag,
   meta: p.meta,
 }));
@@ -25,30 +26,139 @@ const featuredPresentations = presentationsData.map((p) => ({
     <title>Chukwuma Theology | Theology, Truth, and Christian Reflection</title>
     <meta name="description" content="Exploring the intersection of Seventh-day Adventist theology, biblical truth, and our shared history." />
     <style>
-      /* ── Hero ───────────────────────────────────── */
+      /* Featured sermon */
       .hero {
-        background:
-          linear-gradient(rgba(45, 71, 57, 0.82), rgba(45, 71, 57, 0.82)),
-          url('https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&q=80&w=2070')
-          center / cover no-repeat;
-        color: var(--white);
-        padding: 100px 0;
-        text-align: center;
+        --sun: #ffda97;
+        isolation: isolate;
+        position: relative;
+        background: #091c2e;
+        color: #fffdf7;
+        padding: clamp(60px, 5.7vw, 92px) 0;
+      }
+
+      .hero > img, .hero::before {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        object-fit: cover;
+        object-position: 60% 50%;
+      }
+
+      .hero::before {
+        content: '';
+        z-index: -1;
+        background: linear-gradient(90deg, #061626ab, #06162666 37%, transparent 69%);
+      }
+
+      .feature-label {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .15em;
+        color: var(--sun);
+      }
+
+      .feature-label::before {
+        content: '';
+        width: 38px;
+        height: 1px;
+        background: currentColor;
       }
 
       .hero h1 {
-        font-family: 'Playfair Display', serif;
-        font-size: 3rem;
-        line-height: 1.2;
-        margin-bottom: 20px;
-        color: var(--white);
+        font: 700 clamp(3rem, 6.4vw, 6rem)/1.12 'Playfair Display', Georgia, serif;
+        margin: 13px 0 6px;
+        letter-spacing: -.035em;
       }
 
-      .hero p {
-        font-size: 1.15rem;
-        max-width: 680px;
-        margin: 0 auto 30px;
-        opacity: 0.9;
+      .hero a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .hero .theme {
+        font: italic clamp(1.5rem, 2.4vw, 2.25rem)/1.35 'Playfair Display', Georgia, serif;
+        color: var(--sun);
+      }
+
+      .byline {
+        margin: 24px 0 28px;
+        line-height: 1.6;
+        text-wrap: balance;
+      }
+
+      .byline strong {
+        display: block;
+        font-size: 1.1rem;
+      }
+
+      .sermon-links, .sermon-links a {
+        display: flex;
+        align-items: center;
+      }
+
+      .sermon-links {
+        flex-wrap: wrap;
+        gap: 12px 26px;
+      }
+
+      .sermon-links a {
+        gap: 8px;
+        min-height: 46px;
+        font-weight: 600;
+        font-size: .94rem;
+      }
+
+      .sermon-links .btn {
+        color: #0b2132;
+        background: var(--sun);
+        padding: 12px 22px;
+        border-radius: 30px;
+      }
+
+      .sermon-links .btn:hover { background: #fff2cb; }
+      .sermon-links a:not(.btn):hover { text-decoration: underline; text-underline-offset: 5px; }
+      .hero a:focus-visible { outline: 3px solid white; outline-offset: 5px; }
+
+      @media (max-width: 820px) {
+        .site-nav { flex-direction: column; gap: 10px; }
+        .nav-links { flex-wrap: wrap; justify-content: center; gap: 6px 16px; }
+        .nav-links a { font-size: .85rem; }
+        .hero > img { object-position: 57% center; }
+        .byline { max-width: 62%; }
+      }
+
+      @media (max-width: 540px) {
+        .site-header { padding: 12px 0; }
+        .site-nav { padding-inline: 12px; }
+        .nav-links { width: 100%; max-width: 390px; justify-content: space-between; gap: 4px; }
+        .nav-links a { font-size: clamp(.69rem, 3.2vw, .85rem); }
+        .hero { padding: 46px 0 30px; }
+        .hero > img { object-position: 64% center; }
+        .hero::before {
+          background: linear-gradient(90deg,#061626c9, #06162655 67%, transparent),
+                      linear-gradient(0deg,#061626ed, transparent 50%,#0616264d);
+        }
+        .hero .theme { font-size: 1.33rem; }
+        .byline { max-width: 70%; font-size: .92rem; }
+        .sermon-links { gap: 10px 16px; }
+        .sermon-links a { font-size: .86rem; gap: 5px; }
+        .sermon-links .btn { padding: 10px 15px; }
+        .sermon-links svg { width: 16px; }
+      }
+
+      @media (max-width: 374px) {
+        .hero .container { padding-inline: 14px; }
+        .sermon-links { gap: 10px; }
+        .sermon-links a:not(.btn) svg { display: none; }
+        .sermon-links .btn { padding-inline: 12px; }
+        .hero h1 { font-size: 13vw; }
+        .hero .theme { font-size: 5.7vw; }
       }
 
       /* ── Posts grid ─────────────────────────────── */
@@ -75,7 +185,7 @@ const featuredPresentations = presentationsData.map((p) => ({
 
       .card-container {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
         gap: 30px;
       }
 
@@ -193,15 +303,30 @@ const featuredPresentations = presentationsData.map((p) => ({
       </nav>
     </header>
 
-    <section class="hero">
+    <main>
+    <section class="hero" aria-labelledby="featured-title">
+      <img src={sermon + 'art/dawn.jpg'} alt="" width="1942" height="809" fetchpriority="high" />
       <div class="container">
-        <h1>Theology, Truth, and Christian Reflection</h1>
-        <p>Exploring the intersection of Seventh-day Adventist theology, biblical truth, and our shared history.</p>
-        <a href="#studies" class="btn">Start Exploring</a>
+        <div class="feature-label">Featured sermon · 46:44</div>
+        <h1 id="featured-title"><a href={sermon}>Ready or Not</a></h1>
+        <p class="theme">Preparing for Christ’s Return</p>
+        <p class="byline"><strong>Pastor Jeremy Arnold</strong>Grace Eternal 4th Quarter Prayer Conference</p>
+        <div class="sermon-links">
+          <a href={sermon} class="btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.8a1 1 0 0 1 1.5-.86l14 8.2a1 1 0 0 1 0 1.72l-14 8.2A1 1 0 0 1 6 20.2Z"/></svg>
+            Full sermon
+          </a>
+          <a href={sermon + '#clips'}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-4v12l-6-4Z"/></svg>
+            8 clips
+          </a>
+          <a href={sermon + '#presentation'}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>
+            View slides
+          </a>
+        </div>
       </div>
     </section>
-
-    <main>
 
       <section id="studies" class="posts-section">
         <div class="container">

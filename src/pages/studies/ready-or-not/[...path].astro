@@ -1,0 +1,161 @@
+---
+import clips from '../../../data/ready-or-not.json';
+
+export function getStaticPaths() {
+  return [
+    { params: { path: undefined }, props: { clip: null } },
+    ...clips.map(clip => ({ params: { path: 'clips/' + clip.slug }, props: { clip } })),
+  ];
+}
+
+const { clip } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const root = base + '/studies/ready-or-not/';
+const publicRoot = new URL(root, Astro.site).href;
+const canonical = publicRoot + (clip ? 'clips/' + clip.slug + '/' : '');
+const title = (clip?.title ?? 'Ready or Not') + ' | Pastor Jeremy Arnold';
+const description = clip?.description ?? 'Listen to Pastor Jeremy Arnold on preparing for Christ’s return at the Grace Eternal 4th Quarter Prayer Conference.';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href={root} />
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chukwuma Theology">
+<meta property="og:image" content={publicRoot + 'art/' + (clip?.id ?? 'dawn') + '.jpg'}>
+<meta property="og:audio" content={publicRoot + 'media/' + (clip?.slug ?? 'ready-or-not') + '.mp3'}>
+<meta property="og:audio:type" content="audio/mpeg">
+<meta name="twitter:card" content={clip ? 'summary' : 'summary_large_image'}>
+<link rel="icon" href="art/mark.svg">
+<link rel="stylesheet" href="style.css">
+<script type="application/json" id="clipData" set:html={JSON.stringify(clips).replace(/</g, '\\u003c')} />
+<script is:inline defer src="waveform.js"></script>
+<script is:inline defer src="app.js" data-root={publicRoot}></script>
+<script is:inline defer src="presentation/slides.js"></script>
+<script is:inline defer src="viewer.js"></script>
+</head>
+<body>
+<a href="#clips" class="skip">Skip to sermon clips</a>
+<main>
+<section id="sermon" class="mast">
+<header class="container">
+  <a href="#sermon" class="brand"><img width="50" height="46" src="art/mark.svg" alt=""><span>Grace Eternal<small>Prayer Outreach</small></span></a>
+  <nav aria-label="Main"><a href="#sermon" aria-current="location">Full sermon</a><a href="#clips">Clips</a><a href="#presentation">Slides</a><a href="#study">Study guide</a></nav>
+  <button class="outline" id="shareSermon"><i data-icon="share"></i> Share<span> sermon</span></button>
+</header>
+<div class="hero container">
+  <div class="kicker">4th Quarter Prayer Conference</div>
+  <h1>Ready or Not</h1>
+  <p class="subtitle">From “Hid” to “Come”</p>
+  <div class="byline"><strong>Pastor Jeremy Arnold</strong><time datetime="2026-12-19">December 19, 2026</time></div>
+</div>
+<div class="container">
+  <div class="player">
+    <audio id="sermonAudio" src="media/ready-or-not.mp3" preload="none" aria-label="Full sermon by Pastor Jeremy Arnold"></audio>
+    <button id="play" class="main-play" aria-label="Play full sermon"><i data-icon="play"></i></button>
+    <button id="rewind" class="jump" aria-label="Back 15 seconds"><i data-icon="back"></i></button>
+    <button id="forward" class="jump" aria-label="Forward 15 seconds"><i data-icon="next"></i></button>
+    <div class="seekbar">
+      <span id="time">0:00</span>
+      <div class="wave"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="2803.5" value="0" step="0.1" aria-label="Seek in full sermon" id="seek"></div>
+      <span id="duration">46:44</span>
+    </div>
+    <button class="rate" id="speed" aria-label="Change playback speed" title="Change playback speed">1×</button>
+    <button id="volume" aria-label="Mute"><i data-icon="sound"></i></button>
+    <a class="download" href="media/ready-or-not.mp3" download="Ready or Not - Pastor Jeremy Arnold.mp3" aria-label="Download full sermon MP3" title="Download full sermon MP3"><i data-icon="download"></i></a>
+  </div>
+  <div role="status" id="playStatus"></div>
+</div>
+</section>
+<section class="container library" id="clips">
+  <div class="section-heading">
+    <h2>Sermon clips</h2>
+    <div class="filters" role="group" aria-label="Filter clips">
+      <button aria-pressed="true" data-filter="all">All clips</button>
+      <button aria-pressed="false" data-filter="teaching">Teaching</button>
+      <button aria-pressed="false" data-filter="story">Testimony</button>
+    </div>
+  </div>
+  <div id="cards"></div>
+  <noscript><p>Enable JavaScript to play and share clips. <a href="media/ready-or-not.mp3">Listen to the full sermon</a>.</p></noscript>
+</section>
+<section id="presentation" aria-labelledby="deckHeading">
+  <div class="container deck-wrap">
+    <div class="section-heading">
+      <h2 id="deckHeading">Sermon presentation</h2>
+      <div class="deck-files" role="group" aria-label="Download presentation">
+        <a class="solid" href="presentation/Ready-or-Not.pptx" download="Ready-or-Not.pptx" aria-label="Download PowerPoint"><i data-icon="download"></i>PowerPoint</a>
+        <a href="presentation/Ready-or-Not.pdf" download="Ready-or-Not.pdf" aria-label="Download PDF"><i data-icon="download"></i>PDF</a>
+      </div>
+    </div>
+    <div id="slideViewer" tabindex="0" role="region" aria-label="Ready or Not slides" aria-roledescription="carousel">
+      <img id="slideImage" width="1280" height="720" loading="lazy" src="presentation/1.webp" alt="Ready or Not. Pastor Jeremy Arnold at the Grace Eternal 4th Quarter Prayer Conference.">
+      <div class="deck-bar">
+        <button id="previousSlide" aria-label="Previous slide" title="Previous slide" disabled>Previous</button>
+        <label class="deck-select">
+          <span id="slideCount">1 of 11</span>
+          <select id="slidePicker" aria-label="Go to slide"></select>
+        </label>
+        <button id="nextSlide" aria-label="Next slide" title="Next slide">Next</button>
+        <button id="expandSlides" aria-label="Full screen" title="Full screen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg>
+        </button>
+      </div>
+      <span id="slideUpdate" class="sr-only" aria-live="polite" aria-atomic="true"></span>
+    </div>
+    <div class="deck-extras">
+      <details id="slideText"><summary>Read slide text</summary><div></div></details>
+      <button id="slideClip" hidden><i data-icon="play"></i>Play related clip</button>
+    </div>
+  </div>
+</section>
+<section id="study">
+  <div class="container study-grid">
+    <div><div class="kicker">Study guide</div><h2>Preparing for <br>Christ’s Return</h2>
+      <p>In Eden, Adam hears God and hides. At the end of Revelation, John hears Jesus and asks Him to come. What happens in a heart between those two responses?</p>
+    </div>
+    <div id="questions">
+      <details open><summary>Where do I hide?</summary><p>Read Genesis 3:8–10 and Revelation 22:20. Think of a time when you said “Amen” in church while carrying a hurt you couldn’t name. What would you say to Jesus about it today?</p><button data-jump="2021.68">Listen from <span></span></button></details>
+      <details><summary>What grows when grace takes root?</summary><p>Read Ephesians 2:8–10 alongside Revelation 22:12. Pastor Arnold compares our deeds to fruit on a living tree. Where has grace changed the way you respond when someone disappoints you?</p><button data-jump="2732">Listen from <span></span></button></details>
+      <details><summary>Who needs an invitation?</summary><p>Read Matthew 25:35–40 and Revelation 22:17. Picture someone who has fallen out of touch. What could you offer this week that would make it easier for them to come back?</p><button data-jump="3133">Listen from <span></span></button></details>
+      <details><summary>What have I been putting off?</summary><p>Read Revelation 3:20. Sit quietly for a moment. Name one place where you hear Christ knocking and one way you can answer Him today.</p><button data-jump="4094">Listen from <span></span></button></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="container"><a href={base + "/"}>← Chukwuma Theology</a><strong>Grace Eternal Prayer Outreach</strong><a href="#sermon">Back to full sermon</a></footer>
+<dialog id="clipDialog" aria-labelledby="clipTitle">
+  <div class="clip-layout">
+    <div class="preview" id="preview">
+      <span id="clipStatus" role="status"></span>
+      <video id="video" playsinline controls preload="none" aria-label="Captioned sermon clip"></video>
+      <div class="audio-view" hidden><img id="cover" alt=""><audio id="excerpt" controls preload="none" aria-label="Audio clip"></audio></div>
+    </div>
+    <div class="clip-copy">
+      <button class="close" aria-label="Close clip" data-close><i data-icon="close"></i></button>
+      <div class="kicker" id="verse"></div><h2 id="clipTitle"></h2>
+      <p id="description"></p>
+      <div class="filters" role="group" aria-label="Clip format"><button data-format="video" aria-pressed="true">Video</button><button data-format="audio" aria-pressed="false">Audio</button></div>
+      <div class="actions"><button id="shareClip" class="solid"><i data-icon="share"></i>Share clip</button><a id="saveClip" download><i data-icon="download"></i><span></span></a></div>
+      <details id="words"><summary>Read transcript</summary><p></p></details>
+      <button id="inContext">Play in full sermon at <span></span></button>
+    </div>
+  </div>
+</dialog>
+<dialog id="shareDialog" aria-labelledby="shareTitle">
+  <button class="close" data-close aria-label="Close sharing"><i data-icon="close"></i></button>
+  <h2 id="shareTitle">Share sermon</h2><p id="sharing"></p>
+  <div id="social"></div>
+  <div class="copyline"><input id="link" readonly aria-label="Share link"><button class="solid" id="copy">Copy link</button></div>
+  <div id="files"></div>
+  <div role="status" id="notice"></div>
+</dialog>
+</body></html>
