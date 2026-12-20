@@ -152,13 +152,19 @@ const featuredPresentations = presentationsData.map((p) => ({
         .sermon-links svg { width: 16px; }
       }
 
-      @media (max-width: 374px) {
+      @media (max-width: 389px) {
         .hero .container { padding-inline: 14px; }
-        .sermon-links { gap: 10px; }
+        .sermon-links { gap: 12px; }
         .sermon-links a:not(.btn) svg { display: none; }
         .sermon-links .btn { padding-inline: 12px; }
         .hero h1 { font-size: 13vw; }
         .hero .theme { font-size: 5.7vw; }
+      }
+
+      @media (max-width: 339px) {
+        .nav-links { max-width: 255px; justify-content: center; gap: 5px 18px; }
+        .nav-links a { font-size: .8rem; }
+        .sermon-links { gap: 9px; }
       }
 
       /* ── Posts grid ─────────────────────────────── */
