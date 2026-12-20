@@ -8,7 +8,7 @@ const posts = (await getCollection('posts', ({ data }) => isDev || !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const sermon = `${base}/studies/ready-or-not/`;
+const sermon = `${base}/studies/behold-i-come-quickly/`;
 const featuredPresentations = presentationsData.map((p) => ({
   title: p.title,
   description: p.description,
@@ -71,7 +71,7 @@ const featuredPresentations = presentationsData.map((p) => ({
       }
 
       .hero h1 {
-        font: 700 clamp(3rem, 6.4vw, 6rem)/1.12 'Playfair Display', Georgia, serif;
+        font: 700 clamp(3rem, 6.1vw, 5.5rem)/1.06 'Playfair Display', Georgia, serif;
         margin: 13px 0 6px;
         letter-spacing: -.035em;
       }
@@ -144,8 +144,12 @@ const featuredPresentations = presentationsData.map((p) => ({
           background: linear-gradient(90deg,#061626c9, #06162655 67%, transparent),
                       linear-gradient(0deg,#061626ed, transparent 50%,#0616264d);
         }
+        .hero h1 { font-size: 11.4vw; }
         .hero .theme { font-size: 1.33rem; }
-        .byline { max-width: 70%; font-size: .92rem; }
+        .byline { max-width: 88%; font-size: .92rem; }
+        .byline strong { font-size: 1rem; }
+        .feature-label { font-size: .7rem; letter-spacing: .105em; gap: 10px; }
+        .feature-label::before { width: 24px; }
         .sermon-links { gap: 10px 16px; }
         .sermon-links a { font-size: .86rem; gap: 5px; }
         .sermon-links .btn { padding: 10px 15px; }
@@ -157,7 +161,7 @@ const featuredPresentations = presentationsData.map((p) => ({
         .sermon-links { gap: 12px; }
         .sermon-links a:not(.btn) svg { display: none; }
         .sermon-links .btn { padding-inline: 12px; }
-        .hero h1 { font-size: 13vw; }
+        .hero h1 { font-size: 11.6vw; }
         .hero .theme { font-size: 5.7vw; }
       }
 
@@ -311,12 +315,12 @@ const featuredPresentations = presentationsData.map((p) => ({
 
     <main>
     <section class="hero" aria-labelledby="featured-title">
-      <img src={sermon + 'art/dawn.jpg'} alt="" width="1942" height="809" fetchpriority="high" />
+      <img src={sermon + 'art/hero.jpg'} alt="" width="1942" height="809" fetchpriority="high" />
       <div class="container">
-        <div class="feature-label">Featured sermon · 46:44</div>
-        <h1 id="featured-title"><a href={sermon}>Ready or Not</a></h1>
+        <div class="feature-label">Featured interactive sermon · 24:26</div>
+        <h1 id="featured-title"><a href={sermon}>Behold!<br />I Come Quickly</a></h1>
         <p class="theme">Preparing for Christ’s Return</p>
-        <p class="byline"><strong>Pastor Jeremy Arnold</strong>Grace Eternal 4th Quarter Prayer Conference</p>
+        <p class="byline"><strong>Professor Ucheawaji G. Josiah</strong>Grace Eternal Prayer Outreach (GEPO)<br />4th Quarter Prayer Conference · December 18, 2026</p>
         <div class="sermon-links">
           <a href={sermon} class="btn">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.8a1 1 0 0 1 1.5-.86l14 8.2a1 1 0 0 1 0 1.72l-14 8.2A1 1 0 0 1 6 20.2Z"/></svg>
@@ -324,7 +328,7 @@ const featuredPresentations = presentationsData.map((p) => ({
           </a>
           <a href={sermon + '#clips'}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-4v12l-6-4Z"/></svg>
-            8 clips
+            6 clips
           </a>
           <a href={sermon + '#presentation'}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>
